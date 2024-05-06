@@ -1,0 +1,1 @@
+https://timeweb.com/ru/community/articles/obrabotka-i-generaciya-izobrazheniy-v-python-biblioteka-pillow

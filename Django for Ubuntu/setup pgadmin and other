@@ -1,0 +1,94 @@
+Действия (https://ruvds.com/ru/helpcenter/postgresql-pgadmin-ubuntu/)
+1. ЭТАП
+
+sudo apt update-обновление приложений
+sudo apt install postgresql - установка бд
+sudo systemctl is-active postgresql - проверить активна или нет
+sudo systemctl is-enabled postgresql - проверяем включена служба
+sudo systemctl status postgresql - проверка статуса
+выход q
+sudo pg_isready - PostgreSQL-сервер готов принимать подключения от клиентов
+
+Создание БД
+sudo su - postgres
+psql 
+
+sudo -u postgres psql  -поключение к бд (-u user)
+
+postgres=# - это оболочка СУБД Postgresql и тут создаем бд
+Добавляем пользователя rega
+CREATE USER rega WITH PASSWORD 'Bis@3344';
+Создание БД под название regabd
+CREATE DATABASE regadb;
+Даем все права пользователю rega на нашу БД regadb
+GRANT ALL PRIVILEGES ON DATABASE regadb to rega;
+GRANT ALL PRIVILEGES ON DATABASE django_pro to rega;
+GRANT ALL PRIVILEGES ON DATABASE  to rega;
+GRANT ALL PRIVILEGES ON DATABASE MAPSTORE to rega;
+
+\q - чтобы покинуть оболочку
+И теперь, можно отключить от системы пользователя postgres:
+exit - выход
+
+2. ЭТАП
+Настройка клиентской аутентификации PostgreSQL
+файл pg_hba.conf лежит в директории /etc/postgresql/12/main/
+Открываем его для редактирования
+cd /etc/postgresql/12/main
+sudo nano pg_hba.conf
+В nano для сохранения Ctrl+X, затем Y и Enter. После перезапускаем систему:
+sudo systemctl restart postgresql
+3. ЭТАП
+Установка pgAdmin4 устанавливать его из репозитория pgAdmin4 APT
+Добавьте публичный ключ для репозитория и создайте его конфигурационный файл. Для чего наберите следующие команды:
+curl https://www.pgadmin.org/static/packages_pgadmin_org.pub | sudo apt-key add
+
+sudo sh -c 'echo "deb https://ftp.postgresql.org/pub/pgadmin/pgadmin4/apt/$(lsb_release -cs) pgadmin4 main" > /etc/apt/sources.list.d/pgadmin4.list && apt update'
+Затем запустите установку pgAdmin4 
+sudo apt install pgadmin4
+sudo /usr/pgadmin4/bin/setup-web.sh -  для веб-сервера e-mail psw
+Email address: d.mahadev@yandex.ru
+psw: Bis@33
+После заходим на сервер http://127.0.0.1/pgadmin4
+После того, как скрипт закончит свою работу, вам нужно будет добавить разрешение для Apache2 на доступ через брандмауэр. Чтобы сделать это, наберите:
+sudo ufw allow 'Apache'
+sudo ufw enable - Запустите брандмауэр
+sudo ufw status - убеждаемся, что Apache разрешен в брандмауэр
+
+4. ЭТАП
+Настройка доступа через веб-интерфейс
+http://127.0.0.1/pgadmin4
+серверу PostgreSQL, нажав на ярлык Add New Server вводим данные
+localhost, имя пользователя
+
+
+5. ЭТАП
+
+ установить psycopg2
+sudo apt-get install python3-pip
+sudo apt install python3-dev libpq-dev
+pip3 install psycopg2
+
+sudo apt-get install build-essential - If on Ubuntu 20.04
+
+
+ДОПОЛНИТЕЛЬНО
+создайте несколько каталогов, в которых pgAdmin будет хранить данные сеансов, данные хранилища и логи:
+sudo mkdir -p /var/lib/pgadmin4/sessions
+sudo mkdir /var/lib/pgadmin4/storage
+sudo mkdir /var/log/pgadmin4
+
+
+
+ALTER USER rega PASSWORD 'Bis@3344';
+ALTER USER rega WITH SUPERUSER;
+
+
+UPDATE USER SET LOCKED = false, LOGIN_ATTEMPTS = 0 WHERE USERNAME=d.mahadev@yandex.ru
+
+
+
+COPY texas(HourEnding, COAST, EAST, FWEST, NORTH, NCENT, SOUTH, SCENT, WEST, ERCOT) FROM '/home/regina/Загрузки/texas2020.csv' DELIMITER ',' CSV HEADER;
+
+
+COPY texas FROM '/home/regina/Загрузки/texas2020.csv' DELIMITER ',' CSV HEADER;

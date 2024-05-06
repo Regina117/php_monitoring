@@ -1,0 +1,19 @@
+sudo apt update (если показывает ошибку на ключ 7FCC7D46ACCC4CF8, то команда ниже)
+
+sudo apt-key adv --recv-keys --keyserver keyserver.ubuntu.com 7FCC7D46ACCC4CF8
+
+
+типо ставит недостающие ключи 
+sudo apt-key adv --recv-keys --keyserver keyserver.ubuntu.com `sudo apt-get update 2>&1 | grep -o '[0-9A-Z]\{16\}$' | xargs`
+
+sudo gedit /etc/apt/sources.list.d/postgresql.list &
+
+deb [arch=amd64] http://apt.postgresql.org/pub/repos/apt stable main
+sudo gedit /etc/apt/sources.list.d/postgresql.list
+
+sudo nano -w /etc/apt/sources.list - открывает файлы
+
+
+sudo nano -w  /etc/apt/sources.list.d/pgdg.list
+добавили deb [arch=amd64] http://apt.postgresql.org/pub/repos/apt/ focal-pgdg main
+

@@ -1,0 +1,92 @@
+Rest Django
+
+pipenv install djangorestframework~=3.11.0
+
+rest_framework в конфигурацию INSTALLED_APPS в нашем файле
+config/settings.py
+
+new app
+(library) $ python manage.py startapp api 
+and 'api.apps.ApiConfig', # new in setting
+
+так как у этого приложения не будет собственной модели, то не нужно запускать миграцию с БД
+
+next 35 list
+
+deactivate чтобы убрать круглые скобки (venv)
+42 list
+creat new folder 
+mkdir todo && cd todo 
+
+superuser 
+rega/1185
+regina/Bis@3344
+
+
+
+React - front_end
+setup Node (https://phoenixnap.com/kb/update-node-js-version)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/\
+install.sh | bash
+
+command -v nvm
+
+setup React
+sudo apt install npm (for JS)
+
+npm install global-dirs@1.0.0 somewhere
+Run node -e "console.log(require('global-dirs'))" and paste the output
+
+(worked after reboot)
+npx create-react-app frontend
+npm start
+
+
+то что было в src/App.js
+
+import logo from './logo.svg';
+import './App.css';
+
+function App() {
+  return (
+    <div className="App">
+      <header className="App-header">
+        <img src={logo} className="App-logo" alt="logo" />
+        <p>
+          Edit <code>src/App.js</code> and save to reload.
+        </p>
+        <a
+          className="App-link"
+          href="https://reactjs.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Learn React
+        </a>
+      </header>
+    </div>
+  );
+}
+
+export default App;
+
+
+sh: react-scripts:
+command not found while running npm start
+change: npm install and npm start Если это не сработало, удалите папку
+node_modules и запустите npm install .
+
+https://github.com/jumabekova06/Code-of-DjangoApiBook/tree/master/%D0%93%D0%BB%D0%B0%D0%B2%D1%8B-3%2C4/frontend
+
+
+App blogapi 
+user: rega/118511
+rega2/1185@bisa
+
+
+permissions установка разрешения
+
+
+rizza/1185@bisa
+
+
