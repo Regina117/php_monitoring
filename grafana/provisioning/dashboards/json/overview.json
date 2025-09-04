@@ -1,0 +1,36 @@
+{
+  "title": "PHP Monitoring Overview",
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 1,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Nginx connections active",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 4},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        {"expr": "nginx_connections_active", "refId": "A"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "MySQL up",
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 4},
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}},
+      "targets": [
+        {"expr": "mysql_up", "refId": "B"}
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "PHP-FPM requests",
+      "gridPos": {"x": 0, "y": 4, "w": 16, "h": 6},
+      "targets": [
+        {"expr": "sum by (pool) (phpfpm_requests_total)", "refId": "C"}
+      ]
+    }
+  ]
+}
+
+

@@ -1,5 +1,0 @@
-curl -X GET http://127.0.0.1:8000/api/docs#/default/apidemo_api_add -H 'Authorization: Token django-insecure--0zifgk)-a+&0@gu0-me8i#^)mwc77d3l+aipfz51xoauv^a$k'
-
-curl -X GET http://127.0.0.1:8000/api/docs#/default/apidemo_api_add
-
-curl -H 'Accept: application/json; indent=4' http://localhost:8000/admin
