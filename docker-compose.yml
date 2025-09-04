@@ -11,7 +11,7 @@ services:
       - ./app:/var/www/html:ro
       - nginx_logs:/var/log/nginx
     ports:
-      - "80:80"
+      - "8080:80"
     networks:
       - app_net
 
@@ -73,7 +73,7 @@ services:
       - app_net
 
   php_fpm_exporter:
-    image: hipages/php-fpm_exporter:2.3.0
+    image: hipages/php-fpm_exporter:latest
     container_name: phpmon_php_fpm_exporter
     environment:
       - PHP_FPM_SCRAPE_URI=tcp://php:9000/status
